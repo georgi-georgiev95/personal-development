@@ -10,6 +10,7 @@ import {
   readThemePreference,
 } from '@/shared/styles/themePreference'
 import '@/shared/styles/reset.css'
+import '@/shared/styles/themeIcon.css'
 
 applyThemePreference(readThemePreference())
 
