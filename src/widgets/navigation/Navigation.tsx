@@ -59,7 +59,10 @@ export function Navigation() {
           aria-label="Dark theme"
           onClick={toggle}
         >
-          <span aria-hidden="true" />
+          <span
+            data-theme-icon={mode === 'light' ? 'moon' : 'sun'}
+            aria-hidden="true"
+          />
         </ThemeToggle>
       </NavActions>
     </Nav>

@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Gym Workouts · Design draft</title>
+    <link rel="stylesheet" href="../../src/shared/styles/themeIcon.css" />
     <link rel="stylesheet" href="./preview.css" />
     <script type="module" src="./preview.mjs"></script>
   </head>
@@ -13,7 +14,9 @@
         <button id="home" class="brand" type="button"></button>
         <div class="preferences">
           <button id="language" type="button"></button>
-          <button id="theme" type="button"></button>
+          <button id="theme" type="button">
+            <span aria-hidden="true"></span>
+          </button>
         </div>
       </header>
       <main id="view"></main>

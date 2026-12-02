@@ -69,16 +69,6 @@ export const ThemeToggle = styled.button`
   color: ${theme.colors.text};
   cursor: pointer;
 
-  span::before {
-    content: '☀';
-    font-size: 23px;
-    line-height: 1;
-  }
-
-  &[aria-checked='true'] span::before {
-    content: '☾';
-  }
-
   &:focus-visible {
     outline: 2px solid ${theme.colors.primary};
     outline-offset: 3px;

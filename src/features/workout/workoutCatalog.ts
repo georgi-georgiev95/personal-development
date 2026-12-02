@@ -27,8 +27,8 @@ export const copy = {
   instruction: ['Instructions', 'Инструкции'],
   save: ['Save workout', 'Запази тренировката'],
   saved: ['Workout copy downloaded.', 'Копието на тренировката е изтеглено.'],
-  light: ['Light', 'Светла'],
-  dark: ['Dark', 'Тъмна'],
+  light: ['Switch to light theme', 'Превключи към светла тема'],
+  dark: ['Switch to dark theme', 'Превключи към тъмна тема'],
   savedOn: ['Saved on', 'Запазена на'],
   saveFailed: [
     'Could not save this workout. Try again.',

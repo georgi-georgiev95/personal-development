@@ -1,0 +1,16 @@
+[data-theme-icon] {
+  display: block;
+  inline-size: var(--workout-size-icon, var(--size-icon));
+  block-size: var(--workout-size-icon, var(--size-icon));
+  flex: none;
+  background: currentColor;
+  mask: var(--theme-icon) center / contain no-repeat;
+}
+
+[data-theme-icon='sun'] {
+  --theme-icon: url('./icons/sun.svg');
+}
+
+[data-theme-icon='moon'] {
+  --theme-icon: url('./icons/moon.svg');
+}

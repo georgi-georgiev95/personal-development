@@ -195,8 +195,16 @@ export default function WorkoutPage() {
           >
             {language === 'en' ? 'BG' : 'EN'}
           </Button>
-          <Button variant="secondary" type="button" onClick={toggle}>
-            {mode === 'light' ? t('dark') : t('light')}
+          <Button
+            variant="secondary"
+            type="button"
+            aria-label={mode === 'light' ? t('dark') : t('light')}
+            onClick={toggle}
+          >
+            <span
+              data-theme-icon={mode === 'light' ? 'moon' : 'sun'}
+              aria-hidden="true"
+            />
           </Button>
         </Preferences>
       </Header>

@@ -52,8 +52,8 @@ const copy = {
   instruction: ['Instructions', 'Инструкции'],
   save: ['Save workout', 'Запази тренировката'],
   saved: ['Workout copy downloaded.', 'Копието на тренировката е изтеглено.'],
-  light: ['Light', 'Светла'],
-  dark: ['Dark', 'Тъмна'],
+  light: ['Switch to light theme', 'Превключи към светла тема'],
+  dark: ['Switch to dark theme', 'Превключи към тъмна тема'],
   savedOn: ['Saved on', 'Запазена на'],
 }
 
@@ -280,8 +280,13 @@ function display() {
     'aria-label',
     state.language === 'en' ? 'Български' : 'English'
   )
-  document.querySelector('#theme').textContent =
+  const themeToggle = document.querySelector('#theme')
+  themeToggle.setAttribute(
+    'aria-label',
     state.theme === 'light' ? t('dark') : t('light')
+  )
+  themeToggle.firstElementChild.dataset.themeIcon =
+    state.theme === 'light' ? 'moon' : 'sun'
   const back = `<button type="button" class="back" data-action="back">‹ ${t('back')}</button>`
   if (!state.focus) {
     view.innerHTML = `<h1>${t('title')}</h1><p class="muted">${t('selectFocus')}</p>
