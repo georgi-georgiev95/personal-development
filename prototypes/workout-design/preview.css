@@ -94,7 +94,7 @@ button:focus-visible {
 
 .brand,
 .back {
-  padding-inline-start: 0;
+  margin-inline-start: calc(-1 * var(--space-md));
 }
 
 .back {

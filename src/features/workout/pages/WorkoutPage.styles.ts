@@ -82,7 +82,7 @@ export const exerciseButton = css`
 export const backButton = css`
   && {
     justify-self: start;
-    padding-inline-start: 0;
+    margin-inline-start: calc(-1 * var(--workout-space-md));
   }
 `
 
