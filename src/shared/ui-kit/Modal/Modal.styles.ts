@@ -23,6 +23,8 @@ export const Overlay = styled.div`
 
 export const Dialog = styled.div`
   position: relative;
+  max-block-size: calc(100dvh - var(--workout-space-xl));
+  overflow-y: auto;
   background: ${theme.colors.surface};
   border: 1px solid ${theme.colors.border};
   border-radius: ${theme.borderRadius.lg};

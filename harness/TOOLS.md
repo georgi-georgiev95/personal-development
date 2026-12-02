@@ -306,10 +306,9 @@ resolve: {
 ### Local verification
 
 Before handing off an app change, start the local development server and
-exercise the affected flow in a browser. For Daywise planning, check both
-guest and signed-in paths. Use the emulator-only test account and switch modes
-with sign-out or a separate browser context. See
-[local planning setup](../docs/zero-cost-ai-planning.md#local-verification).
+exercise the affected flow in a browser. For authentication, use disposable
+accounts and the isolated Firebase emulators. See
+[local Firebase setup](../docs/firebase-emulators.md).
 Record any checks the execution environment prevents.
 
 ### Deploy
@@ -318,9 +317,9 @@ Record any checks the execution environment prevents.
 firebase deploy --only hosting,firestore
 ```
 
-The Hosting/Firestore workflow is automatic on `main`. The Daywise planning backend is a
-separate Cloudflare Worker with hard free-tier quotas; keep `GROQ_API_KEY` in
-Cloudflare Worker secrets and fail closed when the provider is unavailable.
+The Hosting/Firestore workflow is automatic on `main`. The separate Cloudflare Worker retains the Groq client and hard free-tier quota
+code. Keep `GROQ_API_KEY` in Cloudflare Worker secrets. See
+`docs/cloudflare-worker.md` for local verification.
 
 ---
 

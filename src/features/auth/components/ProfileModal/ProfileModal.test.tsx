@@ -27,8 +27,6 @@ const sampleProfile = {
   photoURL: undefined,
   createdAt: null,
   lastLogin: null,
-  postCount: 0,
-  commentCount: 0,
 }
 
 describe('ProfileModal', () => {

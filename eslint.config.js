@@ -12,6 +12,7 @@ export default defineConfig(
   [
     globalIgnores([
       'dist',
+      'storybook-static',
       'dist-ds-lib',
       'coverage',
       '.design-sync',

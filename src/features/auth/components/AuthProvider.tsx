@@ -4,14 +4,12 @@ import { auth } from '@/shared/config/firebase/auth'
 import { onAuthStateChanged, signOut as firebaseSignOut } from 'firebase/auth'
 import { AuthContext, type AuthContextValue } from './AuthContext'
 import type { User } from 'firebase/auth'
-import { useLocation } from 'react-router-dom'
 
 interface AuthProviderProps {
   children: ReactNode
 }
 
 export function AuthProvider({ children }: AuthProviderProps) {
-  const { pathname } = useLocation()
   const lastUid = useRef<string | null>(null)
   const [user, setUser] = useState<User | null>(null)
   const [loading, setLoading] = useState(true)
@@ -20,12 +18,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       setUser(firebaseUser)
 
-      if (
-        firebaseUser &&
-        pathname !== '/demo' &&
-        pathname !== '/engineering/ai-delivery' &&
-        lastUid.current !== firebaseUser.uid
-      ) {
+      if (firebaseUser && lastUid.current !== firebaseUser.uid) {
         lastUid.current = firebaseUser.uid
         try {
           // Dynamic import keeps the Firestore SDK out of the entry chunk;
@@ -42,7 +35,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       setLoading(false)
     })
     return () => unsubscribe()
-  }, [pathname])
+  }, [])
 
   const handleSignOut = useCallback(async () => {
     await firebaseSignOut(auth)

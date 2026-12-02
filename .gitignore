@@ -42,3 +42,10 @@ storybook-static
 .ds-sync/
 ds-bundle/
 dist-ds-lib/
+
+# Firebase Hosting deploy cache
+.firebase/
+
+# Local artifacts from the retired planning prototype
+/prototypes/zero-cost-planning/*.local.json
+/prototypes/zero-cost-planning/.wrangler/

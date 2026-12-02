@@ -1,7 +1,7 @@
 import type { MouseEventHandler, ReactNode } from 'react'
 import { TextRoot } from './Text.styles'
 
-export type TextSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+export type TextSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'title'
 export type TextTone =
   | 'default'
   | 'muted'
@@ -12,7 +12,17 @@ export type TextTone =
 export type TextWeight = 'regular' | 'medium' | 'semibold' | 'bold'
 export type TextAlign = 'left' | 'center' | 'right'
 
-type TextElement = 'p' | 'span' | 'strong' | 'em' | 'label' | 'small' | 'div'
+type TextElement =
+  | 'h1'
+  | 'h2'
+  | 'h3'
+  | 'p'
+  | 'span'
+  | 'strong'
+  | 'em'
+  | 'label'
+  | 'small'
+  | 'div'
 
 interface TextProps {
   as?: TextElement

@@ -4,26 +4,31 @@ import { theme } from '@/shared/styles/theme'
 export const TextRoot = styled.p`
   margin: 0;
   font-family: ${theme.font.family};
-  line-height: ${theme.lineHeight.relaxed};
+  line-height: var(--workout-font-leading);
 
   &[data-size='xs'] {
-    font-size: ${theme.fontSizes.xs};
+    font-size: var(--workout-font-caption);
   }
 
   &[data-size='sm'] {
-    font-size: ${theme.fontSizes.sm};
+    font-size: var(--workout-font-small);
   }
 
   &[data-size='md'] {
-    font-size: ${theme.fontSizes.md};
+    font-size: var(--workout-font-body);
   }
 
   &[data-size='lg'] {
-    font-size: ${theme.fontSizes.lg};
+    font-size: var(--workout-font-card);
   }
 
   &[data-size='xl'] {
     font-size: ${theme.fontSizes.xl};
+  }
+
+  &[data-size='title'] {
+    font-size: var(--workout-font-title);
+    line-height: var(--workout-font-title-leading);
   }
 
   &[data-tone='default'] {
@@ -51,7 +56,7 @@ export const TextRoot = styled.p`
   }
 
   &[data-weight='regular'] {
-    font-weight: 400;
+    font-weight: var(--workout-font-regular);
   }
 
   &[data-weight='medium'] {
@@ -59,7 +64,7 @@ export const TextRoot = styled.p`
   }
 
   &[data-weight='semibold'] {
-    font-weight: 600;
+    font-weight: var(--workout-font-bold);
   }
 
   &[data-weight='bold'] {

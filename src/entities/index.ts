@@ -1,2 +1,1 @@
-export * as user from './user'
-export * as deliveryTask from './delivery-task'
+export * as user from '@/entities/user'

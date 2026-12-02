@@ -1,8 +1,8 @@
-# Copilot / AI Agent Instructions — Daywise
+# Copilot / AI Agent Instructions — Personal Development
 
 ## What This App Is
 
-Daywise is a planning product with a deterministic workflow demo and optional authentication. Built with React, TypeScript, and Vite.
+Personal Development is the React, TypeScript, and Vite foundation for a mobile-first gym workout app.
 
 **Target platforms:** Desktop (>=1024px), Tablet (768-1023px), Mobile (<768px).
 
@@ -17,9 +17,8 @@ src/
 │   ├── App.styles.ts
 │   └── routes.tsx
 ├── features/               # Feature modules
-│   ├── auth/               # Authentication (Login, Register, AuthProvider)
-│   ├── home/               # Daywise product entry
-│   └── ai-delivery-lab/     # Demo, workspace, and AI planning UI
+│   └── auth/               # Authentication (Login, Register, AuthProvider)
+├── entities/               # User profiles
 ├── widgets/                # Composite app-wide UI (Navigation)
 ├── shared/                 # Shared code
 │   ├── components/         # Reusable presentational components
@@ -111,24 +110,8 @@ pnpm format          # Prettier
 - `AuthProvider` + `AuthContext` — provides `{ user, loading, signOut }`
 - `useAuth()` — consume auth state in components
 - `userService.ts` — Firestore CRUD for user profiles
-- Auth is optional; the product entry and demo are public
-
-## Routing
-
-| Path           | Component               | Auth required |
-| -------------- | ----------------------- | ------------- |
-| `/`            | `HomePage`              | No            |
-| `/demo/*`      | `AIDeliveryLabPage`     | No            |
-| `/login`       | `LoginPage`             | No            |
-| `/register`    | `RegisterPage`          | No            |
-| `/workspace/*` | `PersonalWorkspacePage` | Yes           |
-
-The main workspace is brief-first: describe an outcome, generate and edit a
-plan, copy it, save it privately, and reopen it later. Delivery stages and
-handoff evidence are optional task detail; the public demo is simulated and
-resettable.
-
----
+- The root route displays the public app shell
+- `/login` and `/register` are available to signed-out visitors
 
 ## Harness Integration
 

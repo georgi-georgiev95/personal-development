@@ -1,21 +1,14 @@
 import { BrowserRouter as Router } from 'react-router-dom'
-import { AuthProvider } from '@/features/auth/components/AuthProvider'
-import { Navigation } from '@/widgets/navigation'
-import { AppRoot, AppContent, SkipLink } from './App.styles'
-import { AppRoutes } from './routes'
+import { AppRoot, SkipLink } from '@/app/App.styles'
+import { AppRoutes } from '@/app/routes'
 
 export function App() {
   return (
     <Router>
-      <AuthProvider>
-        <AppRoot>
-          <SkipLink href="#main-content">Skip to main content</SkipLink>
-          <Navigation />
-          <AppContent id="main-content">
-            <AppRoutes />
-          </AppContent>
-        </AppRoot>
-      </AuthProvider>
+      <AppRoot>
+        <SkipLink href="#main-content">Skip to main content</SkipLink>
+        <AppRoutes />
+      </AppRoot>
     </Router>
   )
 }

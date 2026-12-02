@@ -3,62 +3,54 @@ import { theme } from '@/shared/styles/theme'
 
 const base = `
   display: inline-flex;
-  min-height: 44px;
+  min-block-size: var(--workout-size-target);
+  min-inline-size: var(--workout-size-target);
   align-items: center;
   justify-content: center;
   font-family: ${theme.font.family};
-  font-weight: 600;
-  border: 1px solid transparent;
-  border-radius: ${theme.borderRadius.md};
+  font-size: var(--workout-font-small);
+  line-height: var(--workout-font-leading);
+  border: var(--workout-size-hairline) solid transparent;
+  border-radius: var(--workout-radius-control);
   cursor: pointer;
-  transition:
-    background ${theme.transition.fast},
-    border-color ${theme.transition.fast},
-    color ${theme.transition.fast};
+  padding: var(--workout-space-sm) var(--workout-space-md);
   text-decoration: none;
 
-  &:hover {
-    filter: brightness(1.04);
+  &:hover:not(:disabled) {
+    border-color: var(--color-focus);
+  }
+
+  &:focus-visible {
+    outline: var(--workout-size-outline) solid var(--color-focus);
+    outline-offset: var(--workout-size-outline);
   }
 
   &:disabled {
-    opacity: 0.5;
+    color: var(--color-muted);
     cursor: not-allowed;
-    filter: none;
   }
-
 `
 
 export const PrimaryButton = styled.button`
   ${base}
-  background: ${theme.colors.gradient};
-  color: ${theme.colors.textOnAccent};
-  font-size: ${theme.fontSizes.sm};
-  padding: ${theme.spacing.sm} ${theme.spacing.md};
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: var(--workout-font-bold);
 `
 
 export const SecondaryButton = styled.button`
   ${base}
-  background: transparent;
-  color: ${theme.colors.primary};
-  font-size: ${theme.fontSizes.sm};
-  padding: ${theme.spacing.sm} ${theme.spacing.md};
-  border: 1px solid ${theme.colors.primary};
-
-  &:hover {
-    background: ${theme.colors.cardBg};
-  }
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
 `
 
 export const QuietButton = styled.button`
   ${base}
-  padding: ${theme.spacing.sm};
   background: transparent;
-  color: ${theme.colors.textSecondary};
-  font-size: ${theme.fontSizes.sm};
+  color: var(--color-muted);
 
   &:hover {
-    background: ${theme.colors.background};
-    color: ${theme.colors.text};
+    color: var(--color-text);
   }
 `
