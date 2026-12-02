@@ -4,10 +4,12 @@ import { DatabaseSync } from 'node:sqlite'
 import worker, {
   createTokenVerifier,
   callModel,
+  DAILY_LIMIT,
   JWKS_URL,
   MODEL,
   QUOTA_SCHEMA,
   reserveUsage,
+  verifyChallenge,
 } from './index.mjs'
 
 const pair = await crypto.subtle.generateKey(
@@ -86,35 +88,85 @@ test('RS256 verification rejects forged, expired, wrong-project and invalid-clai
   }
 })
 
-test('atomic SQL enforces five per UID, 15 globally and UTC reset even with concurrent callers', async () => {
-  const store = quota()
-  try {
-    const reserve = (uid, day = '2026-10-09') =>
-      reserveUsage(store, uid, new Date(day))
-    assert.equal(
-      (
-        await Promise.all(Array.from({ length: 20 }, () => reserve('owner')))
-      ).filter(Boolean).length,
-      5
-    )
-    for (let user = 0; user < 2; user++) {
+test('Turnstile verification is hostname- and action-bound and checks the IP rate limit first', async () => {
+  const request = new Request('https://worker.test', {
+    headers: {
+      'cf-connecting-ip': '192.0.2.1',
+      'x-turnstile-token': 'fixture',
+    },
+  })
+  const configuration = {
+    TURNSTILE_SECRET_KEY: 'test-secret',
+    TURNSTILE_HOSTNAME: 'workout.test',
+    PLAN_RATE_LIMIT: {
+      async limit({ key }) {
+        assert.equal(key, '192.0.2.1')
+        return { success: true }
+      },
+    },
+  }
+  const action = 'workout-request'
+  const challengeHash = await verifyChallenge(
+    request,
+    configuration,
+    action,
+    async (url, options) => {
       assert.equal(
-        (
-          await Promise.all(
-            Array.from({ length: 6 }, () => reserve(`user-${user}`))
-          )
-        ).filter(Boolean).length,
-        5
+        url,
+        'https://challenges.cloudflare.com/turnstile/v0/siteverify'
       )
+      assert.equal(options.body.get('response'), 'fixture')
+      assert.equal(options.body.get('remoteip'), '192.0.2.1')
+      return Response.json({ success: true, hostname: 'workout.test', action })
     }
-    assert.equal(await reserve('new-user'), false)
-    assert.ok(await reserve('owner', '2026-10-10'))
-    assert.equal(
-      store.database
-        .prepare('SELECT count FROM usage WHERE uid = ?')
-        .get('owner').count,
-      1
+  )
+  assert.match(challengeHash, /^:[a-f0-9]{64}:$/)
+  for (const result of [
+    { success: false, hostname: 'workout.test', action },
+    { success: true, hostname: 'other.test', action },
+    { success: true, hostname: 'workout.test', action: 'other-action' },
+  ]) {
+    await assert.rejects(
+      verifyChallenge(request, configuration, action, async () =>
+        Response.json(result)
+      ),
+      { code: 'challenge-required' }
     )
+  }
+  await assert.rejects(
+    verifyChallenge(
+      request,
+      {
+        ...configuration,
+        PLAN_RATE_LIMIT: { limit: async () => ({ success: false }) },
+      },
+      action,
+      () => assert.fail('Unexpected verification call')
+    ),
+    { code: 'rate-limited' }
+  )
+})
+
+test('daily quota rejects replay across UTC midnight and caps concurrent reservations', async () => {
+  const store = quota()
+  const day = new Date('2026-10-09')
+  const nextDay = new Date('2026-10-10')
+  const hash = (index) => ':' + index.toString(16).padStart(64, '0') + ':'
+  try {
+    assert.ok(await reserveUsage(store, hash(0), day))
+    await assert.rejects(reserveUsage(store, hash(0), day), {
+      code: 'challenge-required',
+    })
+    await assert.rejects(reserveUsage(store, hash(0), nextDay), {
+      code: 'challenge-required',
+    })
+    const reservations = await Promise.all(
+      Array.from({ length: DAILY_LIMIT + 10 }, (_, index) =>
+        reserveUsage(store, hash(index + 1), day)
+      )
+    )
+    assert.equal(reservations.filter(Boolean).length, DAILY_LIMIT - 1)
+    assert.ok(await reserveUsage(store, hash(DAILY_LIMIT + 20), nextDay))
   } finally {
     store.database.close()
   }
@@ -165,10 +217,10 @@ test('disabled configuration and oversized requests fail before calling Groq', a
 })
 
 test('the retired endpoint cannot use Groq or reserve quota', async () => {
-  const response = await worker.fetch(
-    new Request('https://worker.test/plan', {
-      method: 'POST',
-    })
-  )
-  assert.equal(response.status, 404)
+  for (const path of ['/plan', '/plan/guest']) {
+    const response = await worker.fetch(
+      new Request('https://worker.test' + path, { method: 'POST' })
+    )
+    assert.equal(response.status, 404)
+  }
 })

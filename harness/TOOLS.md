@@ -303,12 +303,13 @@ resolve: {
 
 ## Firebase Tools
 
-### Emulators
+### Local verification
 
-```bash
-pnpm emulators:start
-pnpm worker:dev
-```
+Before handing off an app change, start the local development server and
+exercise the affected flow in a browser. For authentication, use disposable
+accounts and the isolated Firebase emulators. See
+[local Firebase setup](../docs/firebase-emulators.md).
+Record any checks the execution environment prevents.
 
 ### Deploy
 
