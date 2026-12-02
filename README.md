@@ -1,123 +1,52 @@
-# Daywise
+# Personal Development
 
-Daywise is a product for helping anyone turn an everyday goal or problem into a practical
-action plan they can edit, copy, and save. This repository contains its
-public product entry, a deterministic simulated demo, authenticated private
-workspaces, and live zero-cost AI planning.
+React and TypeScript app for a mobile-first gym workout experience. The root
+route opens the guest workout draft. Firebase login and registration are
+available at `/login` and `/register`.
 
-## Package manager
+The [guest workout user stories](docs/guest-user-stories.md) capture the
+product decisions and acceptance criteria for the guest stage.
 
-Use pnpm 10 or newer. Install dependencies with `pnpm install --frozen-lockfile`.
+## Design and implementation
 
-## Local Firebase development
+Review the [guest workout design draft](prototypes/workout-design/README.md)
+before implementing the screens. Once the design is approved, compare its
+recurring patterns with the existing UI kit and implement the reusable pieces
+first. Build the production screens from those components.
 
-See [isolated emulator setup and validation](docs/firebase-emulators.md).
+Keep light and dark colors in one Figma variable collection. In the app, put
+literal colors, spacing, padding, sizing, radii, and typography values in the
+shared design tokens. Components reference those tokens so one edit can
+change the app consistently.
 
-## Architecture and hosting
+See the [design workflow](docs/design-workflow.md) for the UI kit inventory
+and Figma variable sync steps.
 
-See the [architecture and hosting guide](docs/architecture.md) for the role of
-the React/Vite frontend, Firebase, Cloudflare Worker/D1, and Groq, including
-why each service is needed and how the zero-cost constraints shape the design.
+## Development
 
-## Project Structure
+Use Node 22+ and pnpm 10+. Install with `pnpm install --frozen-lockfile`, then
+start Vite with `pnpm dev` or the UI kit with `pnpm storybook`.
 
-Feature-Sliced Design (FSD) — source is organized by ownership, not file type:
+See the [Firebase emulator guide](docs/firebase-emulators.md) for local
+authentication and the [architecture guide](docs/architecture.md) for project
+structure and hosting.
 
-```text
-src/
-  app/              App shell, global layout, and route definitions
-  widgets/          Composed UI blocks that may use features/entities
-    navigation/       Top navigation bar (auth-aware)
-  features/         Feature-owned pages, components, hooks, and styles
-    auth/             Login/Register pages, AuthProvider, ProfileModal, route guards
-    home/             Daywise product entry
-    ai-delivery-lab/  Workflow pages, demo, workspace, and AI planning UI
-  entities/         Business entities and services
-    user/             User profile service (Firestore)
-  shared/           Cross-feature infra — no imports from upper layers
-    components/       Reusable presentational components (ErrorBoundary, PageSpinner)
-    ui-kit/           Design-system components (Button, Modal, Skeleton, Text, Avatar, ConfirmDialog, IconButton, Textarea)
-    config/           Firebase app/auth/db setup
-    styles/           Global reset + theme tokens
-    utils/            Utilities (authErrors, performanceMetrics, usePrefersReducedMotion)
-  test/             Test setup and global test utilities
+## Quality checks
+
+Run the pre-PR checks in order.
+
+```sh
+pnpm lint
+pnpm typecheck
+pnpm format
+pnpm coverage
+pnpm build
+pnpm perf
 ```
 
-The product entry is `/`, the simulated plan composer is `/demo`, and sign-in
-remains available at `/login` and `/register`. Previous portfolio URLs return
-to the product entry; the former `/engineering/ai-delivery` demo URL forwards
-to `/demo`.
-
-## Retained foundation and follow-up
-
-The app includes Firebase authentication, private saved plans, optional
-task-to-handoff details, manual evidence, and AI-assisted planning. Automated coding,
-GitHub/CI-result ingestion, team invitations, and billing remain deferred. The
-free planner backend runs as a bounded Cloudflare Worker with hard quotas and
-no paid fallback; see [zero-cost AI planning](docs/zero-cost-ai-planning.md) and
-the [production verification record](docs/production-verification.md).
-
-The beta's main path is plan-first: describe an outcome, generate a plan,
-edit it, copy it, save it privately, and reopen it later. Examples include
-home improvements, meal planning, organizing time, learning, and work. The older delivery
-detail stages remain available as optional task history; they are not required
-to create or save a plan. Users can switch between the warm light and
-near-black dark themes with the navigation toggle; the choice stays local to
-the browser. Supporting context input, document uploads, and repository
-connections are deferred; planning currently uses the task description only.
-
-See the [product roadmap](ROADMAP.md) and the [proposed first-release workflow
-contract](docs/first-release-workflow.md) for the scope and acceptance rules.
-The current verification status is recorded in the [beta verification
-checklist](docs/beta-verification.md).
-
-## Layer Responsibilities
-
-| Layer       | What belongs there                                                           |
-| ----------- | ---------------------------------------------------------------------------- |
-| `app/`      | Routing, app shell, top-level providers (AuthProvider, Router)               |
-| `widgets/`  | Reusable UI blocks that use entities/features under the hood (Navigation)    |
-| `features/` | Self-contained user-facing features (auth, home, Daywise)                    |
-| `entities/` | Business logic that doesn't belong to a single feature (user service, etc.)  |
-| `shared/`   | Truly reusable infra — config, styles, ui-kit, components, utility functions |
-
-Import direction is one-way: `shared` → `entities` → `features` → `widgets` → `app`.
-`shared/` must never import from `features/` or `widgets/`.
-
-## Performance
-
-The app is code-split so Firebase services stay out of the initial load:
-
-- **Firestore** stays out of the entry chunk: the profile modal and
-  auth-triggered profile writes load it lazily.
-- **Vendor chunking** in `vite.config.ts` keeps Firebase / React in stable,
-  cacheable chunks.
-
-Two tools keep it that way:
-
-- `pnpm perf` — performance budget gate (run after `pnpm build`). Fails if
-  the gzipped initial JS/CSS or the largest async chunk exceeds the budgets
-  in `scripts/check-perf-budget.js`. Part of the mandatory pre-PR gate.
-- `src/shared/utils/performanceMetrics.ts` — runtime web-vitals metrics
-  (TTFB, FCP, LCP, CLS, INP) plus `trackInteraction()` for custom
-  interaction timing. Logged to the console in dev, silent in prod (swap in
-  an analytics reporter in `src/main.tsx`).
-
-## Accessibility
-
-- Global `prefers-reduced-motion` support: CSS animations collapse.
-- Skip-to-content link, focus-visible styles, labeled form controls, alert
-  live-regions for errors, and a focus-trapping modal with Escape-to-close.
-- Storybook has `@storybook/addon-a11y` enabled for component-level checks.
-
-## Testing
-
-100% code coverage is enforced on business logic and utilities. See `TESTING.md` for full policy.
-
-- **Test:** entities, utilities, hooks, state management
-- **Don't test:** UI rendering, styling, Storybook stories, type definitions
-- Coverage scope: `src/entities/**`, `src/shared/utils/**`
-- Enforced via `pnpm coverage` (fails if any metric drops below 100%)
+Vitest enforces 100% coverage for business logic and shared utilities. See
+[TESTING.md](TESTING.md) for the coverage scope. The Worker has separate
+[local checks](docs/cloudflare-worker.md).
 
 ## Custom Agent Skills
 

@@ -157,7 +157,7 @@ export const theme: Theme = {
   },
   font: {
     family:
-      'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+      'var(--workout-font-family), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
     familyMono: "'JetBrains Mono', ui-monospace, monospace",
   },
   letterSpacing: {

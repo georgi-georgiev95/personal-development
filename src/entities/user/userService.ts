@@ -18,8 +18,6 @@ export interface UserProfile {
   photoURL?: string
   createdAt: Date | null
   lastLogin: Date | null
-  postCount: number
-  commentCount: number
 }
 
 export class UserServiceError extends Error {
@@ -52,8 +50,6 @@ export const createUserProfile = async (
       photoURL: null,
       createdAt: serverTimestamp(),
       lastLogin: serverTimestamp(),
-      postCount: 0,
-      commentCount: 0,
     })
   } catch (error) {
     console.error('Error creating user profile:', error)

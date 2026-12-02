@@ -1,8 +1,7 @@
 # Isolated Firebase development
 
 Requirements: Node 22+, pnpm 10+, and Java 21+ (`java -version`).
-Run `pnpm install --frozen-lockfile` to install the pinned Firebase CLI and
-rules test library. The first emulator launch downloads Firebase emulator binaries.
+Run `pnpm install --frozen-lockfile` to install the pinned Firebase CLI. The first emulator launch downloads Firebase emulator binaries.
 
 In two terminals:
 
@@ -18,7 +17,7 @@ credentials, Firebase login, copied data, or `.env` changes are needed.
 
 The separate `firebase.emulators.json` configuration uses the existing rules
 and indexes. Scripts always pass `--project demo-pd-28` and `--only auth,firestore`;
-`.firebaserc`, `firebase.json`, hosting, and deployed rules stay unchanged.
+`.firebaserc`, `firebase.json`, hosting, and deployed data are outside this local workflow.
 The app uses fake credentials and the same demo project only when Vite is
 running in development with `--mode emulator`. Normal `pnpm dev` retains
 existing configuration. Production builds ignore emulator mode.
@@ -31,15 +30,6 @@ pnpm check:emulator-build
 pnpm perf
 ```
 
-The emulators provide disposable Auth and Firestore services for local app
-work. AI planning is tested separately through the local Worker checks. No
-live fallback is allowed. If a port is occupied, stop that process before
-running tests; do not substitute a remote host or live project.
-
-Fixtures use generated `.test` email addresses and local profile data. Rules
-tests clear only the demo database and use mocked authenticated/anonymous
-contexts. They cover workspace ownership and private task reads, writes, and
-field validation, including stable-ID retries.
-Emulator data is disposable; stop the processes when finished. No export/import
-of hosted data is part of this workflow. CI runs these checks in Quality Gate.
-The emulator does not enforce production compound indexes or every service limit.
+The emulators provide disposable Auth and Firestore services. Local
+registration and profile access use the owner-only user rules. Stop the
+emulators when finished.

@@ -72,8 +72,6 @@ describe('createUserProfile', () => {
         lastName: 'Doe',
         age: 25,
         photoURL: null,
-        postCount: 0,
-        commentCount: 0,
       })
     )
   })
@@ -118,8 +116,6 @@ describe('getUserProfile', () => {
         photoURL: 'https://example.com/photo.jpg',
         createdAt: { toDate: () => now },
         lastLogin: { toDate: () => now },
-        postCount: 5,
-        commentCount: 3,
       }),
     } as never)
 
@@ -132,8 +128,6 @@ describe('getUserProfile', () => {
       photoURL: 'https://example.com/photo.jpg',
       createdAt: now,
       lastLogin: now,
-      postCount: 5,
-      commentCount: 3,
     })
   })
 
@@ -144,8 +138,6 @@ describe('getUserProfile', () => {
         uid: 'uid-1',
         email: 'test@example.com',
         username: 'testuser',
-        postCount: 0,
-        commentCount: 0,
       }),
     } as never)
 

@@ -29,6 +29,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Check generated design tokens
+        run: pnpm tokens:check
+
       - name: Lint
         run: pnpm lint
 
@@ -37,6 +40,9 @@ jobs:
 
       - name: Test with coverage
         run: pnpm coverage
+
+      - name: Check Worker infrastructure
+        run: node --test worker/checks.test.mjs
 
       - name: Verify production excludes emulator activation
         run: |

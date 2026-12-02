@@ -1,0 +1,232 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font:
+    var(--font-regular) var(--font-body) / var(--font-leading)
+      var(--font-family),
+    system-ui,
+    sans-serif;
+}
+
+.shell {
+  max-inline-size: var(--size-frame);
+  margin-inline: auto;
+  padding-inline: var(--space-xl);
+}
+
+.topbar,
+.preferences,
+.row,
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.topbar {
+  flex-wrap: wrap;
+  padding-block: var(--space-lg);
+  border-block-end: var(--size-hairline) solid var(--color-border);
+}
+
+main {
+  padding-block: var(--space-xl) var(--space-3xl);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--font-title);
+  line-height: var(--font-title-leading);
+}
+
+h2 {
+  font-size: var(--font-card);
+}
+
+h1 + p {
+  margin-block-start: var(--space-sm);
+}
+
+button {
+  min-block-size: var(--size-target);
+  min-inline-size: var(--size-target);
+  border: var(--size-hairline) solid var(--color-border);
+  border-radius: var(--radius-control);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--color-focus);
+}
+
+button:focus-visible {
+  outline: var(--size-outline) solid var(--color-focus);
+  outline-offset: var(--size-outline);
+}
+
+.brand,
+.back,
+.exercise-name {
+  border-color: transparent;
+  background: transparent;
+}
+
+.brand,
+.exercise-name,
+.choice-title {
+  font-weight: var(--font-bold);
+}
+
+.brand,
+.back {
+  padding-inline-start: 0;
+}
+
+.back {
+  margin-block-end: var(--space-md);
+  color: var(--color-muted);
+}
+
+.muted,
+.choice-caption {
+  color: var(--color-muted);
+}
+
+.choice-caption,
+.preferences,
+.section-title,
+.secondary {
+  font-size: var(--font-small);
+}
+
+.picker,
+.stack {
+  display: grid;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-lg);
+}
+
+.picker {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--size-picker-card)), 1fr)
+  );
+}
+
+.section-title {
+  margin-block-start: var(--space-xl);
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+  padding: var(--space-lg);
+  border-radius: var(--radius-panel);
+  text-align: start;
+}
+
+.choice-title {
+  font-size: var(--font-card);
+}
+
+.choice-caption {
+  grid-column: 1;
+}
+
+.chevron {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: var(--size-icon);
+  color: var(--color-focus);
+}
+
+.picker .choice {
+  padding: var(--space-md);
+  border-radius: var(--radius-control);
+}
+
+.picker .choice-title {
+  font-size: var(--font-body);
+}
+
+.primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+  font-weight: var(--font-bold);
+}
+
+.actions {
+  margin-block-start: var(--space-xl);
+}
+
+.row {
+  padding: var(--space-sm);
+  border: var(--size-hairline) solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+}
+
+.exercise-name {
+  display: grid;
+  flex: 1;
+  text-align: start;
+}
+
+.exercise-name small {
+  color: var(--color-muted);
+  font-weight: var(--font-regular);
+}
+
+dialog {
+  inline-size: min(calc(100% - var(--space-xl)), var(--size-frame));
+  max-block-size: calc(100dvh - var(--space-xl));
+  padding: var(--space-xl);
+  border: var(--size-hairline) solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+dialog::backdrop {
+  background: color-mix(
+    in srgb,
+    var(--color-scrim) calc(var(--effect-scrim-opacity) * 1%),
+    transparent
+  );
+}
+
+.figure {
+  display: grid;
+  place-items: center;
+  min-block-size: var(--size-figure);
+  margin-block: var(--space-lg);
+  border-radius: var(--radius-control);
+  background: var(--color-raised);
+  color: var(--color-muted);
+}
+
+ol {
+  padding-inline-start: var(--space-xl);
+}
+
+.status {
+  margin-block-start: var(--space-sm);
+}

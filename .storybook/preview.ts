@@ -1,3 +1,5 @@
+import '../src/shared/styles/reset.css'
+
 import type { Preview } from '@storybook/react-vite'
 import { theme } from '../src/shared/styles/theme'
 

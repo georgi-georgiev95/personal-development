@@ -1,5 +1,5 @@
 {
-  "name": "daywise",
+  "name": "personal-development",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -18,12 +18,14 @@
     "test": "vitest",
     "test:run": "vitest run",
     "coverage": "vitest run --config vitest.config.ts --coverage",
+    "tokens:sync": "node scripts/sync-design-tokens.mjs",
+    "tokens:check": "node scripts/sync-design-tokens.mjs --check",
     "perf": "node scripts/check-perf-budget.js",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "dev:emulators": "vite --mode emulator",
     "emulators:start": "firebase emulators:start --config firebase.emulators.json --project demo-pd-28 --only auth,firestore",
-    "worker:dev": "pnpm dlx wrangler dev prototypes/zero-cost-planning/worker.mjs --config prototypes/zero-cost-planning/wrangler.example.json",
+    "worker:dev": "pnpm dlx wrangler dev worker/index.mjs --config worker/wrangler.example.json",
     "check:emulator-build": "node scripts/check-emulator-build.mjs"
   },
   "dependencies": {
@@ -38,7 +40,6 @@
     "@babel/preset-typescript": "^7.28.5",
     "@chromatic-com/storybook": "^5.1.1",
     "@eslint/js": "^9.39.1",
-    "@firebase/rules-unit-testing": "5.0.2",
     "@linaria/babel-preset": "^5.0.4",
     "@linaria/vite": "5.0.4",
     "@storybook/addon-a11y": "^10.3.3",

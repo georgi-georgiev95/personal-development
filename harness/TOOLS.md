@@ -316,9 +316,9 @@ pnpm worker:dev
 firebase deploy --only hosting,firestore
 ```
 
-The Hosting/Firestore workflow is automatic on `main`. The Daywise planning backend is a
-separate Cloudflare Worker with hard free-tier quotas; keep `GROQ_API_KEY` in
-Cloudflare Worker secrets and fail closed when the provider is unavailable.
+The Hosting/Firestore workflow is automatic on `main`. The separate Cloudflare Worker retains the Groq client and hard free-tier quota
+code. Keep `GROQ_API_KEY` in Cloudflare Worker secrets. See
+`docs/cloudflare-worker.md` for local verification.
 
 ---
 
