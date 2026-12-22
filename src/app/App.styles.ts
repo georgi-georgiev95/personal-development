@@ -40,4 +40,8 @@ export const AppContent = styled.main`
   overflow-y: auto;
   position: relative;
   z-index: 1;
+
+  &:has([data-workspace-grid]) {
+    overflow: hidden;
+  }
 `

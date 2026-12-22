@@ -1,7 +1,7 @@
 [data-theme-icon] {
   display: block;
-  inline-size: var(--workout-size-icon, var(--size-icon));
-  block-size: var(--workout-size-icon, var(--size-icon));
+  inline-size: var(--dw-icon-size);
+  block-size: var(--dw-icon-size);
   flex: none;
   background: currentColor;
   mask: var(--theme-icon) center / contain no-repeat;

@@ -4,22 +4,22 @@ import { theme } from '@/shared/styles/theme'
 export const TextRoot = styled.p`
   margin: 0;
   font-family: ${theme.font.family};
-  line-height: var(--workout-font-leading);
+  line-height: var(--dw-line-body);
 
   &[data-size='xs'] {
-    font-size: var(--workout-font-caption);
+    font-size: var(--dw-font-caption);
   }
 
   &[data-size='sm'] {
-    font-size: var(--workout-font-small);
+    font-size: var(--dw-font-body);
   }
 
   &[data-size='md'] {
-    font-size: var(--workout-font-body);
+    font-size: var(--dw-font-body);
   }
 
   &[data-size='lg'] {
-    font-size: var(--workout-font-card);
+    font-size: var(--dw-font-card);
   }
 
   &[data-size='xl'] {
@@ -27,8 +27,8 @@ export const TextRoot = styled.p`
   }
 
   &[data-size='title'] {
-    font-size: var(--workout-font-title);
-    line-height: var(--workout-font-title-leading);
+    font-size: var(--dw-font-heading);
+    line-height: var(--dw-line-title);
   }
 
   &[data-tone='default'] {
@@ -56,7 +56,7 @@ export const TextRoot = styled.p`
   }
 
   &[data-weight='regular'] {
-    font-weight: var(--workout-font-regular);
+    font-weight: var(--dw-weight-regular);
   }
 
   &[data-weight='medium'] {
@@ -64,7 +64,7 @@ export const TextRoot = styled.p`
   }
 
   &[data-weight='semibold'] {
-    font-weight: var(--workout-font-bold);
+    font-weight: var(--dw-weight-semibold);
   }
 
   &[data-weight='bold'] {

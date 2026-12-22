@@ -41,7 +41,8 @@ describe('Firebase emulator activation', () => {
       if (enabled) {
         expect(connectAuthEmulator).toHaveBeenCalledWith(
           expect.anything(),
-          'http://127.0.0.1:9099'
+          'http://127.0.0.1:9099',
+          { disableWarnings: true }
         )
         expect(connectFirestoreEmulator).toHaveBeenCalledWith(
           expect.anything(),

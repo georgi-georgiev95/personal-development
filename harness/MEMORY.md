@@ -5,8 +5,8 @@
 ## Project Identity
 
 **Name**: Personal Development
-**Type**: React and TypeScript app for gym workouts
-**Target Platforms**: Mobile-first, with tablet and desktop support
+**Type**: React and TypeScript fintech watchlist workspace (mock data initially)
+**Target Platforms**: Desktop-first market workspace with responsive tablet and mobile support
 
 ## Technology Stack
 

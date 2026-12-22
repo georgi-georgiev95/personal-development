@@ -137,16 +137,16 @@ export const theme: Theme = {
     xl: '3rem',
   },
   borderRadius: {
-    sm: '6px',
-    md: '10px',
-    lg: '14px',
-    xl: '18px',
+    sm: 'var(--dw-radius-panel)',
+    md: 'var(--dw-radius-panel)',
+    lg: 'var(--dw-radius-panel)',
+    xl: 'var(--dw-radius-panel)',
     full: '50%',
   },
   boxShadow: {
-    sm: '0 1px 3px rgba(36, 29, 23, 0.08)',
-    md: '0 8px 24px rgba(36, 29, 23, 0.12)',
-    card: '0 12px 36px rgba(36, 29, 23, 0.1)',
+    sm: 'var(--dw-shadow-modal)',
+    md: 'var(--dw-shadow-modal)',
+    card: 'var(--dw-shadow-modal)',
   },
   layout: {
     navHeight: '80px',
@@ -156,8 +156,7 @@ export const theme: Theme = {
     containerMaxWidth: '1200px',
   },
   font: {
-    family:
-      'var(--workout-font-family), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    family: 'var(--dw-font-ui)',
     familyMono: "'JetBrains Mono', ui-monospace, monospace",
   },
   letterSpacing: {

@@ -29,7 +29,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Check generated design tokens
+      - name: Check Daywise design tokens
         run: pnpm tokens:check
 
       - name: Lint

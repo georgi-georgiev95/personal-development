@@ -1,26 +1,70 @@
-# Personal Development
+# Daywise Markets
 
-React and TypeScript app for a mobile-first gym workout experience. The root
-route opens the guest workout draft. Firebase login and registration are
-available at `/login` and `/register`.
+Daywise Markets is a modular financial-market workspace for monitoring exchange
+rates and equities. It is designed for people who need a clear, customizable view
+of financial instruments, including small-business owners tracking currency
+exposure and market movements.
 
-The [guest workout user stories](docs/guest-user-stories.md) capture the
-product decisions and acceptance criteria for the guest stage.
+The goal is to demonstrate the engineering challenges behind a professional
+market platform: dense high-performance grids, streaming subscriptions,
+real-time sorting, configurable widgets, and a consistent reusable design system.
+
+## Current prototype
+
+- Configurable workspaces with named tabs, resizable rectangular watchlist widgets,
+  and browser-local layout persistence.
+- Public FX and large equity watchlists (3,000 simulated instruments), private
+  browser-local watchlists, instant symbol selection, and a mock chart.
+- Virtualized rows, pinned symbol column, continuous scrolling, filtering, and
+  sorting across the complete list.
+- Light and dark themes, reusable UI Kit components, and Firebase authentication.
+  Layout and watchlist settings are isolated by guest or signed-in user on the
+  same browser.
+
+Quotes are simulated; no live feed or trading execution is implemented.
+
+## Product direction
+
+1. **Workspace foundations:** refine the shared UI Kit and flexible grid, and
+   allow users to configure watchlist columns.
+2. **Live market data:** separate data sources, subscription services, ViewModels,
+   and UI. Start with FX and equities using an appropriate market-data provider.
+3. **Efficient subscriptions:** subscribe immediately to visible and nearby
+   instruments, retain subscriptions briefly after they leave the viewport
+   (approximately five seconds), and subscribe to all symbols while an active
+   live sort requires continuously updated rankings. Keep rendering virtualized.
+4. **Linked widgets:** add charts, option chains, positions, balances, and
+   transactions, with shared instrument selection where appropriate.
+5. **Account persistence:** synchronize workspace and watchlist preferences
+   across devices.
+
+The application uses React, TypeScript, Linaria, and Feature-Sliced Design.
+Firebase provides authentication and hosting; GitHub Actions runs the quality
+gate. See the [architecture guide](docs/architecture.md) for layer boundaries.
+
+## Engineering approach
+
+Daywise Markets is also a portfolio project demonstrating how to deliver and
+review software with AI coding agents without giving up engineering discipline.
+
+| Area                           | How it is demonstrated                                                                                                                                                                                     |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Software architecture**      | Feature-Sliced Design, clear feature and shared boundaries, reusable compound UI components, a themed design system, and an incremental path toward data sources, services and ViewModels.                 |
+| **Agent-assisted development** | A repository-local, tool-agnostic [agent harness](harness/README.md) defines guardrails, project memory, context assembly, coding patterns and tools.                                                      |
+| **Agent orchestration**        | The developer defines requirements and acceptance criteria; implementation and independent model-based review are delegated as separate stages. Findings are verified and resolved before human PR review. |
+| **Custom skills**              | Repeatable workflows for ticket creation, specification, UI Kit scaffolding, TDD, simplification (Ponytail), code review, handoff and PR creation. See the skill catalog below.                            |
+| **Quality and CI/CD**          | Automated lint, type checking, formatting, scoped 100% coverage, production build and performance budgets; browser verification for UI changes; GitHub Actions gates changes before merge.                 |
+| **Frontend performance**       | Virtualized large tables, pinned columns, lazy-loaded features and an explicit initial-load budget.                                                                                                        |
+
+Agent orchestration is part of the development workflow, not an AI trading
+engine. The current application is a mock-data prototype; real market-data
+subscriptions and further widget integrations are planned.
 
 ## Design and implementation
 
-Review the [guest workout design draft](prototypes/workout-design/README.md)
-before implementing the screens. Once the design is approved, compare its
-recurring patterns with the existing UI kit and implement the reusable pieces
-first. Build the production screens from those components.
-
-Keep light and dark colors in one Figma variable collection. In the app, put
-literal colors, spacing, padding, sizing, radii, and typography values in the
-shared design tokens. Components reference those tokens so one edit can
-change the app consistently.
-
-See the [design workflow](docs/design-workflow.md) for the UI kit inventory
-and Figma variable sync steps.
+The [Daywise Markets Figma prototype](https://www.figma.com/design/jOmkt9PTGoUnyAB0iZi4wL?node-id=2-36)
+is the visual reference. Build screens from the reusable [UI Kit](docs/daywise-ui-kit.md).
+Both themes use shared semantic tokens in `src/shared/styles/daywise-theme.css`.
 
 ## Development
 

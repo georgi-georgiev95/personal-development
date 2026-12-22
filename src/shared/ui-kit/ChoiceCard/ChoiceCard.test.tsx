@@ -9,12 +9,18 @@ it('activates by keyboard without submitting its surrounding form', async () => 
   const onSubmit = vi.fn((event) => event.preventDefault())
   render(
     <form onSubmit={onSubmit}>
-      <ChoiceCard title="Gym" caption="Machines" onClick={onClick} />
+      <ChoiceCard
+        title="Public FX"
+        caption="Currency pairs"
+        onClick={onClick}
+      />
     </form>
   )
 
   await user.tab()
-  expect(screen.getByRole('button', { name: 'Gym Machines' })).toHaveFocus()
+  expect(
+    screen.getByRole('button', { name: 'Public FX Currency pairs' })
+  ).toHaveFocus()
   await user.keyboard('{Enter}')
   expect(onClick).toHaveBeenCalledOnce()
   expect(onSubmit).not.toHaveBeenCalled()
@@ -22,7 +28,7 @@ it('activates by keyboard without submitting its surrounding form', async () => 
 
 it('respects disabled choices', async () => {
   const onClick = vi.fn()
-  render(<ChoiceCard title="Gym" disabled onClick={onClick} />)
-  await userEvent.click(screen.getByRole('button', { name: 'Gym' }))
+  render(<ChoiceCard title="Public FX" disabled onClick={onClick} />)
+  await userEvent.click(screen.getByRole('button', { name: 'Public FX' }))
   expect(onClick).not.toHaveBeenCalled()
 })

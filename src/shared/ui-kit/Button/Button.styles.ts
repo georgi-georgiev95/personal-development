@@ -3,17 +3,17 @@ import { theme } from '@/shared/styles/theme'
 
 const base = `
   display: inline-flex;
-  min-block-size: var(--workout-size-target);
-  min-inline-size: var(--workout-size-target);
+  min-block-size: var(--dw-control-height, var(--dw-touch-target));
+  min-inline-size: var(--dw-touch-target);
   align-items: center;
   justify-content: center;
   font-family: ${theme.font.family};
-  font-size: var(--workout-font-small);
-  line-height: var(--workout-font-leading);
-  border: var(--workout-size-hairline) solid transparent;
-  border-radius: var(--workout-radius-control);
+  font-size: var(--dw-font-body);
+  line-height: var(--dw-line-body);
+  border: var(--dw-border-width) solid transparent;
+  border-radius: var(--dw-radius-panel);
   cursor: pointer;
-  padding: var(--workout-space-sm) var(--workout-space-md);
+  padding: var(--dw-control-padding-block, var(--dw-space-2)) var(--dw-space-3);
   text-decoration: none;
 
   &:hover:not(:disabled) {
@@ -21,8 +21,8 @@ const base = `
   }
 
   &:focus-visible {
-    outline: var(--workout-size-outline) solid var(--color-focus);
-    outline-offset: var(--workout-size-outline);
+    outline: var(--dw-focus-width) solid var(--color-focus);
+    outline-offset: var(--dw-focus-width);
   }
 
   &:disabled {
@@ -35,7 +35,7 @@ export const PrimaryButton = styled.button`
   ${base}
   background: var(--color-accent);
   color: var(--color-on-accent);
-  font-weight: var(--workout-font-bold);
+  font-weight: var(--dw-weight-semibold);
 `
 
 export const SecondaryButton = styled.button`

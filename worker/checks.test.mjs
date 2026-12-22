@@ -97,7 +97,7 @@ test('Turnstile verification is hostname- and action-bound and checks the IP rat
   })
   const configuration = {
     TURNSTILE_SECRET_KEY: 'test-secret',
-    TURNSTILE_HOSTNAME: 'workout.test',
+    TURNSTILE_HOSTNAME: 'market.test',
     PLAN_RATE_LIMIT: {
       async limit({ key }) {
         assert.equal(key, '192.0.2.1')
@@ -105,7 +105,7 @@ test('Turnstile verification is hostname- and action-bound and checks the IP rat
       },
     },
   }
-  const action = 'workout-request'
+  const action = 'market-request'
   const challengeHash = await verifyChallenge(
     request,
     configuration,
@@ -117,14 +117,14 @@ test('Turnstile verification is hostname- and action-bound and checks the IP rat
       )
       assert.equal(options.body.get('response'), 'fixture')
       assert.equal(options.body.get('remoteip'), '192.0.2.1')
-      return Response.json({ success: true, hostname: 'workout.test', action })
+      return Response.json({ success: true, hostname: 'market.test', action })
     }
   )
   assert.match(challengeHash, /^:[a-f0-9]{64}:$/)
   for (const result of [
-    { success: false, hostname: 'workout.test', action },
+    { success: false, hostname: 'market.test', action },
     { success: true, hostname: 'other.test', action },
-    { success: true, hostname: 'workout.test', action: 'other-action' },
+    { success: true, hostname: 'market.test', action: 'other-action' },
   ]) {
     await assert.rejects(
       verifyChallenge(request, configuration, action, async () =>
