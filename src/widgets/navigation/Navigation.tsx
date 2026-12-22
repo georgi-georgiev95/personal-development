@@ -32,7 +32,7 @@ export function Navigation() {
     <Nav aria-label="Primary navigation">
       <NavBrandLink to="/">
         <img src="/favicon.svg" alt="" width={32} height={32} />
-        Daywise
+        Daywise Markets
       </NavBrandLink>
       <NavActions>
         {!loading &&

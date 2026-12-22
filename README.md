@@ -1,14 +1,50 @@
-# Personal Development
+# Daywise Markets
 
-Daywise is a React and TypeScript fintech workspace for reviewing exchange
-rates and equities. The prototype uses simulated quotes.
-Workspace layouts, widget settings and private watchlists are saved in
-browser-local storage; real data and account-level persistence are future work. Firebase login and registration remain available
-at `/login` and `/register`.
+Daywise Markets is a modular financial-market workspace for monitoring exchange
+rates and equities. It is designed for people who need a clear, customizable view
+of financial instruments, including small-business owners tracking currency
+exposure and market movements.
+
+The goal is to demonstrate the engineering challenges behind a professional
+market platform: dense high-performance grids, streaming subscriptions,
+real-time sorting, configurable widgets, and a consistent reusable design system.
+
+## Current prototype
+
+- Configurable workspaces with named tabs, resizable rectangular watchlist widgets,
+  and browser-local layout persistence.
+- Public FX and large equity watchlists (3,000 simulated instruments), private
+  browser-local watchlists, instant symbol selection, and a mock chart.
+- Virtualized rows, pinned symbol column, continuous scrolling, filtering, and
+  sorting across the complete list.
+- Light and dark themes, reusable UI Kit components, and Firebase authentication.
+  Layout and watchlist settings are isolated by guest or signed-in user on the
+  same browser.
+
+Quotes are simulated; no live feed or trading execution is implemented.
+
+## Product direction
+
+1. **Workspace foundations:** refine the shared UI Kit and flexible grid, and
+   allow users to configure watchlist columns.
+2. **Live market data:** separate data sources, subscription services, ViewModels,
+   and UI. Start with FX and equities using an appropriate market-data provider.
+3. **Efficient subscriptions:** subscribe immediately to visible and nearby
+   instruments, retain subscriptions briefly after they leave the viewport
+   (approximately five seconds), and subscribe to all symbols while an active
+   live sort requires continuously updated rankings. Keep rendering virtualized.
+4. **Linked widgets:** add charts, option chains, positions, balances, and
+   transactions, with shared instrument selection where appropriate.
+5. **Account persistence:** synchronize workspace and watchlist preferences
+   across devices.
+
+The application uses React, TypeScript, Linaria, and Feature-Sliced Design.
+Firebase provides authentication and hosting; GitHub Actions runs the quality
+gate. See the [architecture guide](docs/architecture.md) for layer boundaries.
 
 ## Design and implementation
 
-The [Daywise Figma prototype](https://www.figma.com/design/jOmkt9PTGoUnyAB0iZi4wL?node-id=2-36)
+The [Daywise Markets Figma prototype](https://www.figma.com/design/jOmkt9PTGoUnyAB0iZi4wL?node-id=2-36)
 is the visual reference. Build screens from the reusable [UI Kit](docs/daywise-ui-kit.md).
 Both themes use shared semantic tokens in `src/shared/styles/daywise-theme.css`.
 
