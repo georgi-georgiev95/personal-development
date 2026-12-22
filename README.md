@@ -42,6 +42,24 @@ The application uses React, TypeScript, Linaria, and Feature-Sliced Design.
 Firebase provides authentication and hosting; GitHub Actions runs the quality
 gate. See the [architecture guide](docs/architecture.md) for layer boundaries.
 
+## Engineering approach
+
+Daywise Markets is also a portfolio project demonstrating how to deliver and
+review software with AI coding agents without giving up engineering discipline.
+
+| Area                           | How it is demonstrated                                                                                                                                                                                     |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Software architecture**      | Feature-Sliced Design, clear feature and shared boundaries, reusable compound UI components, a themed design system, and an incremental path toward data sources, services and ViewModels.                 |
+| **Agent-assisted development** | A repository-local, tool-agnostic [agent harness](harness/README.md) defines guardrails, project memory, context assembly, coding patterns and tools.                                                      |
+| **Agent orchestration**        | The developer defines requirements and acceptance criteria; implementation and independent model-based review are delegated as separate stages. Findings are verified and resolved before human PR review. |
+| **Custom skills**              | Repeatable workflows for ticket creation, specification, UI Kit scaffolding, TDD, simplification (Ponytail), code review, handoff and PR creation. See the skill catalog below.                            |
+| **Quality and CI/CD**          | Automated lint, type checking, formatting, scoped 100% coverage, production build and performance budgets; browser verification for UI changes; GitHub Actions gates changes before merge.                 |
+| **Frontend performance**       | Virtualized large tables, pinned columns, lazy-loaded features and an explicit initial-load budget.                                                                                                        |
+
+Agent orchestration is part of the development workflow, not an AI trading
+engine. The current application is a mock-data prototype; real market-data
+subscriptions and further widget integrations are planned.
+
 ## Design and implementation
 
 The [Daywise Markets Figma prototype](https://www.figma.com/design/jOmkt9PTGoUnyAB0iZi4wL?node-id=2-36)
