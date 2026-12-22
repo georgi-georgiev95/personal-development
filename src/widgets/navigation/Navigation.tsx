@@ -30,7 +30,10 @@ export function Navigation() {
 
   return (
     <Nav aria-label="Primary navigation">
-      <NavBrandLink to="/">Gym Workouts</NavBrandLink>
+      <NavBrandLink to="/">
+        <img src="/favicon.svg" alt="" width={32} height={32} />
+        Daywise
+      </NavBrandLink>
       <NavActions>
         {!loading &&
           (user ? (

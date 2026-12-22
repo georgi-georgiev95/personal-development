@@ -31,4 +31,8 @@ export const SkeletonBase = styled.span<{
   background-size: 400% 100%;
   animation: ui-kit-skeleton-shimmer 1.4s ease-in-out infinite;
   transition: opacity ${theme.transition.fast};
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 `

@@ -1,3 +1,4 @@
+import { createRef } from 'react'
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -5,6 +6,7 @@ import userEvent from '@testing-library/user-event'
 import { Modal } from './Modal'
 
 const ModalHeader = Modal.Header
+const ModalTitle = Modal.Title
 const ModalContent = Modal.Content
 const ModalFooter = Modal.Footer
 
@@ -125,4 +127,47 @@ describe('Modal', () => {
       screen.queryByRole('button', { name: /close modal/i })
     ).not.toBeInTheDocument()
   })
+})
+
+it('labels the panel using its title and applies the theme inside the portal', () => {
+  render(
+    <Modal open variant="panel" themeMode="light" labelledBy="lookup-title">
+      <ModalHeader>
+        <ModalTitle id="lookup-title">Manage symbols</ModalTitle>
+      </ModalHeader>
+    </Modal>
+  )
+  const dialog = screen.getByRole('dialog', { name: 'Manage symbols' })
+  expect(dialog.closest('[data-daywise-theme]')).toHaveAttribute(
+    'data-daywise-theme',
+    'light'
+  )
+})
+
+it('preserves initial input focus when the close callback changes', async () => {
+  const user = userEvent.setup()
+  const initialFocusRef = createRef<HTMLInputElement>()
+  const first = vi.fn()
+  const next = vi.fn()
+  const view = (onOpenChange: (open: boolean) => void) => (
+    <Modal
+      open
+      variant="panel"
+      label="Lookup"
+      initialFocusRef={initialFocusRef}
+      onOpenChange={onOpenChange}
+    >
+      <ModalContent>
+        <input ref={initialFocusRef} aria-label="Find a symbol" />
+      </ModalContent>
+    </Modal>
+  )
+  const { rerender } = render(view(first))
+  const search = screen.getByRole('textbox', { name: 'Find a symbol' })
+  expect(search).toHaveFocus()
+  rerender(view(next))
+  expect(search).toHaveFocus()
+  await user.keyboard('{Escape}')
+  expect(first).not.toHaveBeenCalled()
+  expect(next).toHaveBeenCalledWith(false)
 })

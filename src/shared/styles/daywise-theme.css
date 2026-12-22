@@ -1,0 +1,161 @@
+/* Daywise design tokens: Figma watchlist palette and shared UI scales. */
+:root,
+[data-daywise-theme='dark'] {
+  --dw-canvas: #0b1120;
+  --dw-surface: #151e2b;
+  --dw-surface-inset: #101725;
+  --dw-surface-header: #1c2838;
+  --dw-border: #2c3849;
+  --dw-border-strong: #6f8097;
+  --dw-text: #e6edf7;
+  --dw-text-muted: #a9b7cb;
+  --dw-hover: #223045;
+  --dw-selected: #1b2b40;
+  --dw-focus: #a8c7ff;
+  --dw-selected-foreground: #101b2c;
+  --dw-positive: #5cf2ae;
+  --dw-negative: #ff8594;
+  --dw-scrim: rgb(7 11 22 / 72%);
+  --dw-shadow-modal: 0 16px 48px rgb(0 0 0 / 36%);
+  --dw-canvas-glow: #22366a;
+  --dw-canvas-accent: #103c47;
+  --dw-positive-surface: #174536;
+}
+
+[data-daywise-theme='light'] {
+  --dw-canvas: #f3f6fc;
+  --dw-surface: #ffffff;
+  --dw-surface-inset: #f8fafe;
+  --dw-surface-header: #edf2fb;
+  --dw-border: #dce4f1;
+  --dw-border-strong: #687b96;
+  --dw-text: #15233b;
+  --dw-text-muted: #4a5d77;
+  --dw-hover: #e6edf8;
+  --dw-selected: #eaf2ff;
+  --dw-focus: #3e69b9;
+  --dw-selected-foreground: #ffffff;
+  --dw-positive: #087647;
+  --dw-negative: #ba304d;
+  --dw-scrim: rgb(16 27 44 / 54%);
+  --dw-shadow-modal: 0 16px 48px rgb(21 35 59 / 22%);
+  --dw-canvas-glow: #d3ddfb;
+  --dw-canvas-accent: #d8eff1;
+  --dw-positive-surface: #dbf4e7;
+}
+
+:root {
+  --dw-space-0: 0;
+  --dw-space-1: 4px;
+  --dw-space-2: 8px;
+  --dw-space-3: 12px;
+  --dw-space-4: 16px;
+  --dw-space-5: 20px;
+  --dw-space-6: 24px;
+  --dw-space-8: 32px;
+  --dw-radius-control: 3px;
+  --dw-radius-panel: 5px;
+  --dw-radius-rounded: 8px;
+  --dw-border-width: 1px;
+  --dw-focus-width: 2px;
+  --dw-focus-offset: 2px;
+  --dw-font-ui: Inter, system-ui, sans-serif;
+  --dw-font-numeric: var(--dw-font-ui);
+  --dw-font-caption: 0.75rem;
+  --dw-font-body: 0.875rem;
+  --dw-font-title: 1.3125rem;
+  --dw-font-heading: 2rem;
+  --dw-font-card: 1rem;
+  --dw-font-price: 1.625rem;
+  --dw-weight-regular: 400;
+  --dw-space-12: 48px;
+  --dw-icon-size: 18px;
+  --dw-icon-chevron-down: url('./icons/chevron-down.svg');
+  --dw-touch-target: 44px;
+  --dw-layout-max: 1440px;
+  --dw-chart-height: 150px;
+  --dw-grid-scroll-height: 460px;
+  --dw-line-body: 1.45;
+  --dw-line-title: 1.2;
+  --dw-weight-medium: 550;
+  --dw-weight-semibold: 650;
+  --dw-control-target: 32px;
+  --dw-toolbar-control-height: 36px;
+  --dw-control-height: var(--dw-touch-target);
+  --dw-control-padding-block: var(--dw-space-2);
+  --dw-menu-min-width: 172px;
+  --dw-checkbox-size: 18px;
+  --dw-checkbox-mark-width: 6px;
+  --dw-checkbox-mark-height: 10px;
+  --dw-checkbox-mark-stroke: 2px;
+  --dw-disabled-opacity: 0.55;
+  --dw-table-row-height: 34px;
+  --dw-table-row-min: 30px;
+  --dw-table-column-width: 103px;
+  --dw-table-column-min: 90px;
+  --dw-table-base-min: 420px;
+  --dw-table-wide-min: 1944px;
+  --dw-table-pin-first: 100px;
+  --dw-symbol-column: 92px;
+  --dw-table-pin-second: 176px;
+  --dw-table-z-pinned: 1;
+  --dw-table-z-header: 2;
+  --dw-table-z-pinned-header: 3;
+  --dw-modal-width: 740px;
+  --dw-modal-z: 1000;
+  --dw-duration-fast: 120ms;
+  --dw-duration-spin: 800ms;
+  --dw-cursor-resize-horizontal:
+    url('./icons/resize-horizontal.svg') 7 7, ew-resize;
+  --dw-cursor-resize-vertical:
+    url('./icons/resize-vertical.svg') 7 7, ns-resize;
+  --dw-ease-standard: ease-out;
+}
+
+[data-daywise-theme='dark'] {
+  color-scheme: dark;
+}
+
+[data-daywise-theme='light'] {
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dw-duration-fast: 0ms;
+  }
+}
+
+:root,
+[data-daywise-theme] {
+  --color-background: var(--dw-canvas);
+  --color-surface: var(--dw-surface);
+  --color-raised: var(--dw-surface-header);
+  --color-text: var(--dw-text);
+  --color-muted: var(--dw-text-muted);
+  --color-border: var(--dw-border);
+  --color-focus: var(--dw-focus);
+  --color-accent: var(--dw-focus);
+  --color-on-accent: var(--dw-selected-foreground);
+  --color-primary: var(--dw-focus);
+  --color-secondary: var(--dw-focus);
+  --color-gradient: var(--dw-focus);
+  --color-gradient-alt: var(--dw-focus);
+  --color-text-secondary: var(--dw-text-muted);
+  --color-text-inverse: var(--dw-text);
+  --color-text-on-accent: var(--dw-selected-foreground);
+  --color-navbar: var(--dw-canvas);
+  --color-icon: var(--dw-focus);
+  --color-card-bg: var(--dw-surface);
+  --color-error: var(--dw-negative);
+  --color-success: var(--dw-positive);
+  --color-accent-hover: var(--dw-focus);
+  --color-overlay: var(--dw-scrim);
+  --color-spinner: var(--dw-text-muted);
+  --color-star-primary: var(--dw-focus);
+  --color-star-secondary: var(--dw-focus);
+  --color-star-glow: var(--dw-selected);
+  --color-hero-text: var(--dw-text);
+  --color-hero-tagline: var(--dw-text-muted);
+  --color-error-bg: var(--dw-surface-header);
+}

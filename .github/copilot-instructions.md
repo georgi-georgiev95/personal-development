@@ -2,7 +2,7 @@
 
 ## What This App Is
 
-Personal Development is the React, TypeScript, and Vite foundation for a mobile-first gym workout app.
+Personal Development is the React, TypeScript, and Vite foundation for a responsive Daywise fintech watchlist app.
 
 **Target platforms:** Desktop (>=1024px), Tablet (768-1023px), Mobile (<768px).
 

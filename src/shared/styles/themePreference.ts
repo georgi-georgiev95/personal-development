@@ -25,6 +25,7 @@ export function readThemePreference(): ThemeMode {
 
 export function applyThemePreference(mode: ThemeMode): void {
   document.documentElement.dataset.theme = mode
+  document.documentElement.dataset.daywiseTheme = mode
 }
 
 export function saveThemePreference(mode: ThemeMode): void {

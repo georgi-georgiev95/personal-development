@@ -10,6 +10,7 @@ afterEach(() => {
   vi.restoreAllMocks()
   localStorage.clear()
   document.documentElement.removeAttribute('data-theme')
+  document.documentElement.removeAttribute('data-daywise-theme')
 })
 
 describe('theme preference', () => {
@@ -30,6 +31,7 @@ describe('theme preference', () => {
     applyThemePreference('light')
     saveThemePreference('light')
     expect(document.documentElement.dataset.theme).toBe('light')
+    expect(document.documentElement.dataset.daywiseTheme).toBe('light')
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('light')
   })
 

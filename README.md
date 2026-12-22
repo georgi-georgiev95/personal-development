@@ -1,26 +1,16 @@
 # Personal Development
 
-React and TypeScript app for a mobile-first gym workout experience. The root
-route opens the guest workout draft. Firebase login and registration are
-available at `/login` and `/register`.
-
-The [guest workout user stories](docs/guest-user-stories.md) capture the
-product decisions and acceptance criteria for the guest stage.
+Daywise is a React and TypeScript fintech workspace for reviewing exchange
+rates and equities. The prototype uses simulated quotes.
+Workspace layouts, widget settings and private watchlists are saved in
+browser-local storage; real data and account-level persistence are future work. Firebase login and registration remain available
+at `/login` and `/register`.
 
 ## Design and implementation
 
-Review the [guest workout design draft](prototypes/workout-design/README.md)
-before implementing the screens. Once the design is approved, compare its
-recurring patterns with the existing UI kit and implement the reusable pieces
-first. Build the production screens from those components.
-
-Keep light and dark colors in one Figma variable collection. In the app, put
-literal colors, spacing, padding, sizing, radii, and typography values in the
-shared design tokens. Components reference those tokens so one edit can
-change the app consistently.
-
-See the [design workflow](docs/design-workflow.md) for the UI kit inventory
-and Figma variable sync steps.
+The [Daywise Figma prototype](https://www.figma.com/design/jOmkt9PTGoUnyAB0iZi4wL?node-id=2-36)
+is the visual reference. Build screens from the reusable [UI Kit](docs/daywise-ui-kit.md).
+Both themes use shared semantic tokens in `src/shared/styles/daywise-theme.css`.
 
 ## Development
 
